@@ -1,46 +1,3 @@
-3GPP TS 38.300 version 16.4.0 Release 16                            68                      ETSI TS 138 300 V16.4.0 (2021-01)
-
-
-                                UE                         gNB                            Last Serving gNB
-
-
-                     UE in RRC_INACTIVE
-                      CM-CONNECTED
-
-                                     1. RRCResumeRequest
-                                          RNA update
-                                                                 2. RETRIEVE UE CONTEXT REQUEST
-
-                                                                 3. RETRIEVE UE CONTEXT FAILURE
-                                                                            RRC Release
-
-                                                                                         4. Release UE context
-
-                                         5. RRCRelease
-
-                        UE in RRC_IDLE
-                            CM-IDLE
-
-
-
-
-                   Figure 9.2.2.5-3: RNA update procedure with transition to RRC_IDLE
-
-   1. The UE resumes from RRC_INACTIVE, providing the I-RNTI allocated by the last serving gNB and
-      appropriate cause value, e.g., RAN notification area update.
-
-   2. The gNB, if able to resolve the gNB identity contained in the I-RNTI, requests the last serving gNB to provide
-      UE Context, providing the cause value received in step 1.
-
-   3. Instead of providing the UE context, the last serving gNB provides an RRCRelease message to move the UE to
-      RRC_IDLE.
-
-   4. The last serving gNB deletes the UE context.
-
-   5. The gNB sends the RRCRelease which triggers the UE to move to RRC_IDLE.
-
-
-
 9.2.3         Mobility in RRC_CONNECTED
 
 9.2.3.1          Overview
@@ -845,4 +802,47 @@ nor the UPF changes:
 
 
                                                                        ETSI
-
+3GPP TS 38.300 version 16.4.0 Release 16                    81                        ETSI TS 138 300 V16.4.0 (2021-01)
+
+
+   NOTE 1a: A configuration of a CHO candidate cell cannot contain a DAPS handover configuration.
+
+   7. The UE sends an RRCReconfigurationComplete message to the source gNB.
+
+   7a If early data forwarding is applied, the source gNB sends the EARLY STATUS TRANSFER message.
+
+   8. The UE maintains connection with the source gNB after receiving CHO configuration, and starts evaluating the
+      CHO execution conditions for the candidate cell(s). If at least one CHO candidate cell satisfies the corresponding
+      CHO execution condition, the UE detaches from the source gNB, applies the stored corresponding configuration
+      for that selected candidate cell, synchronises to that candidate cell and completes the RRC handover procedure
+      by sending RRCReconfigurationComplete message to the target gNB. The UE releases stored CHO
+      configurations after successful completion of RRC handover procedure.
+
+   8a/b The target gNB sends the HANDOVER SUCCESS message to the source gNB to inform that the UE has
+      successfully accessed the target cell. In return, the source gNB sends the SN STATUS TRANSFER message
+      following the principles described in step 7 of Intra-AMF/UPF Handover in clause 9.2.3.2.1.
+
+   NOTE 2: Late data forwarding may be initiated as soon as the source gNB receives the HANDOVER SUCCESS
+           message.
+
+   8c. The source gNB sends the HANDOVER CANCEL message toward the other signalling connections or other
+       candidate target gNBs, if any, to cancel CHO for the UE.
+
+9.2.3.4.3            U-plane handling
+The U-plane handling for Conditional Handover follows the same principles for DAPS handover in 9.2.3.2.2, if early
+data forwarding is applied, except that, in case of Full Configuration, HFN and PDCP SN are reset in the target gNB
+after the SN assignment is handed over to the target gNB. If late data forwarding is applied, the U-plane handling
+follows the RLC-AM or RLC-UM bearer principles defined in 9.2.3.2.2.
+
+9.2.3.4.4            Data Forwarding
+If late data forwarding is applied, the source NG-RAN node initiates data forwarding once it knows which target NG-
+RAN node the UE has successfully accessed. In that case the behavior of the Conditional Handover data forwarding
+follows the same behavior as defined in 9.2.3.2.3 for the intra-system handover data forwarding, except the behavior for
+DRBs configured with DAPS handover.
+
+If early data forwarding is applied instead, the source NG-RAN node initiates data forwarding before the UE executes
+the handover, to a candidate target node of interest. The behavior of early data forwarding for the Conditional Handover
+follows the same principles for DRBs configured with DAPS handover in the intra-system handover as defined in
+9.2.3.2.3.
+
+

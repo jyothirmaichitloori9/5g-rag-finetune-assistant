@@ -1,20 +1,3 @@
-3GPP TS 24.501 version 17.7.1 Release 17                  531                        ETSI TS 124 501 V17.7.1 (2022-07)
-
-
-       If the PDU session ID in the PDU SESSION RELEASE COMMAND message belongs to any PDU session in
-       state PDU SESSION INACTIVE in the UE, the UE shall include the 5GSM cause #43 "Invalid PDU session
-       identity" in the 5GSM STATUS message, and set the PDU session ID to the received PDU session ID in the UL
-       NAS TRANSPORT message as specified in subclause 5.4.5.
-
-   b) User-plane resources of the MA PDU session on the access indicated in the Access type IE not established.
-
-       If the PDU session is an MA PDU session and has user-plane resources established on a single access different
-       from the access indicated in the Access type IE, the UE shall not diagnose an error, further process the release
-       command and consider the user-plane resources of the MA PDU session on the access indicated in the Access
-       type IE as successfully released.
-
-
-6.4           UE-requested 5GSM procedures
 6.4.1         UE-requested PDU session establishment procedure
 
 6.4.1.1          General
@@ -3208,4 +3191,40 @@ The following abnormal cases can be identified:
 
 
                                                        ETSI
-
+3GPP TS 24.501 version 17.7.1 Release 17                  576                      ETSI TS 124 501 V17.7.1 (2022-07)
+
+
+   b) The information for the PDU session authentication and authorization by the external DN in PDU DN request
+      container is not compliant with local policy and user's subscription data
+
+      If the PDU session being established is a non-emergency PDU session, the request type is not set to "existing
+      PDU session", the PDU session authentication and authorization by the external DN is required due to local
+      policy and user's subscription data and the information for the PDU session authentication and authorization by
+      the external DN in the SM PDU DN request container IE is not compliant with the local policy and user's
+      subscription data, the SMF shall reject the PDU session establishment request including the 5GSM cause #29
+      "user authentication or authorization failed", in the PDU SESSION ESTABLISHMENT REJECT message.
+
+   c) UE-requested PDU session establishment with request type set to "initial request" or "initial emergency request"
+      for an existing PDU session:
+
+      If the SMF receives a PDU SESSION ESTABLISHMENT REQUEST message with a PDU session ID identical
+      to the PDU session ID of an existing PDU session and with request type set to "initial request" or "initial
+      emergency request", the SMF shall release locally the existing PDU session and proceed with the PDU session
+      establishment procedure.
+
+   d) UE-requested PDU session establishment with request type "existing PDU session" or "existing emergency PDU
+      session" for a PDU session that does not exist:
+
+      If the SMF receives a PDU SESSION ESTABLISHMENT REQUEST message with request type set to
+      "existing PDU session" or "existing emergency PDU session", and the SMF does not have any information about
+      that PDU session, then the SMF shall reject the PDU session establishment procedure with the 5GSM cause set
+      to #54 "PDU session does not exist" in the PDU SESSION ESTABLISHMENT REJECT message.
+
+   e) 5G access network cannot forward the message:
+
+      If the SMF determines based on content of the n2SmInfo attribute specified in 3GPP TS 29.502 [20A] that the
+      DL NAS TRANSPORT message carrying the PDU SESSION ESTABLISHMENT ACCEPT was not forwarded
+      to the UE by the 5G access network, then the SMF shall reject the PDU session establishment procedure with the
+      5GSM cause set to #26 "insufficient resources" in the PDU SESSION ESTABLISHMENT REJECT message.
+
+

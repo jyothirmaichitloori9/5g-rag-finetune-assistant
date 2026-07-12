@@ -1,7 +1,3 @@
-3GPP TS 24.501 version 17.7.1 Release 17                  884                       ETSI TS 124 501 V17.7.1 (2022-07)
-
-
-
 Annex B (informative):
 Cause values for 5GS session management
 
@@ -255,4 +251,7 @@ Cause #111 – Protocol error, unspecified
 
 
                                                          ETSI
-
+3GPP TS 24.501 version 17.7.1 Release 17                  888                       ETSI TS 124 501 V17.7.1 (2022-07)
+
+
+
